@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECSTASY Virtual Try-On</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <img src="logo.png" alt="ECSTASY Logo" class="site-logo" />
+      <nav class="site-nav">
+        <a href="#">HOME</a>
+        <a href="#">VIRTUAL TRY-ON</a>
+        <a href="#">EXPLORE</a>
+      </nav>
+      <!-- Light/Dark mode toggle -->
+      <button id="theme-toggle" class="theme-toggle">☀️</button>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div id="try-on-card" class="card">
+      <h2 class="card-title">TRY ON CLOTHES VIRTUALLY</h2>
+
+      <!-- Live camera feed -->
+      <video id="input-video" autoplay playsinline muted></video>
+
+      <!-- Canvas overlay for AR rendering -->
+      <canvas id="output-canvas"></canvas>
+
+      <select id="clothing-options" class="select-control">
+        <option value="" disabled selected>Select a clothing piece</option>
+        <option value="tshirt">T-Shirt</option>
+        <option value="jacket">Jacket</option>
+        <option value="dress">Dress</option>
+      </select>
+
+      <button id="apply-clothing" class="btn-accent">
+        Apply Clothing
+      </button>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/holistic"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils"></script>
+  <script src="script.js"></script>
+</body>
+</html>
